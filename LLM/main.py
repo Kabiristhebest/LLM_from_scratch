@@ -2,7 +2,7 @@ import re
 from torch.utils.data import Dataset, DataLoader
 import torch
 import tiktoken
-from attention import *
+from LLM.attention import *
 
 with open("the-verdict.txt","r",encoding="utf-8") as f:
     raw_text = f.read()
@@ -347,6 +347,7 @@ torch.manual_seed(123)
 batch=torch.stack((inputs,inputs),dim=0)
 batch_size, context_length, d_in=batch.shape
 d_out=6
+#print(batch)
 mha=MultiHeadAttention(d_in,d_out,context_length,0.0,num_heads=2)
 print(mha(batch))
 
